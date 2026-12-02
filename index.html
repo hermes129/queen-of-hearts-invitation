@@ -7,9 +7,28 @@
     <title>Poppy &amp; Jack / We're getting married</title>
     <meta name="description" content="Poppy and Jack are getting married on Saturday 15 May 2027 in Provence. Placeholder invitation." />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <script>document.documentElement.classList.add('js');</script>
   </head>
   <body>
-    <main class="card" id="main">
+    <!-- The cover: a playing card dealt face down. Turning it shows the
+         couple's ace; then it grows to fill the screen. -->
+    <div class="cover" id="cover">
+      <p class="cover__note">You've been dealt…</p>
+      <button class="playcard" id="open-invitation" type="button" aria-label="Turn the card over to open the invitation">
+        <span class="playcard__inner">
+          <span class="playcard__back" aria-hidden="true"><span class="playcard__mono">P<i>♥</i>J</span></span>
+          <span class="playcard__face" aria-hidden="true">
+            <span class="playcard__pip">P<i>♥</i></span>
+            <span class="playcard__pip playcard__pip--b">J<i>♥</i></span>
+            <span class="playcard__heart">♥</span>
+            <span class="playcard__words">You're invited</span>
+            <span class="playcard__date">15.05.27</span>
+          </span>
+        </span>
+      </button>
+      <p class="cover__hint">Tap the card to turn it over</p>
+    </div>
+    <main class="card" id="main" tabindex="-1">
       <!-- ── Like a playing card: the couple's initials in two corners ── -->
       <section class="hero" aria-labelledby="names">
         <span class="pip pip--top" aria-hidden="true">P<i>♥</i></span>

@@ -263,3 +263,188 @@ section > .pill { display: flex; width: max-content; }
   .ink, .pill__flag, .chevron, .detail img { animation: none !important; }
   .calendar__ring { stroke-dashoffset: 0; }
 }
+
+/* ── Cover: the dealt card ──────────────────────────────────────────────── */
+.cover { display: none; }
+.js .cover {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 22px;
+  padding: 24px;
+  background:
+    conic-gradient(var(--pink) 25%, var(--white) 0 50%, var(--pink) 0 75%, var(--white) 0) top left / 40px 40px repeat-x,
+    conic-gradient(var(--pink) 25%, var(--white) 0 50%, var(--pink) 0 75%, var(--white) 0) bottom left / 40px 40px repeat-x,
+    var(--pink-soft);
+  background-size: 40px 40px, 40px 40px, auto;
+  background-repeat: repeat-x, repeat-x, no-repeat;
+  background-position: 0 0, 0 100%, 0 0;
+  perspective: 1400px;
+}
+.cover[hidden] { display: none !important; }
+body.is-locked { overflow: hidden; }
+main:focus { outline: none; }
+.cover__note, .cover__hint { font-family: var(--display); font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--red); text-align: center; }
+.cover__note { font-size: 20px; animation: deal-in 0.9s ease both 0.1s; }
+.cover__hint { font-size: 14px; animation: deal-in 0.9s ease both 0.9s; }
+.playcard {
+  width: min(64vw, 300px, 40vh);
+  aspect-ratio: 5 / 7;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  animation: deal 1s cubic-bezier(0.2, 0.8, 0.25, 1.1) both 0.3s;
+  -webkit-tap-highlight-color: transparent;
+}
+.playcard:focus-visible { outline: 2px solid var(--red); outline-offset: 8px; border-radius: 18px; }
+@keyframes deal { from { opacity: 0; transform: translateY(40px) rotate(-14deg) scale(0.9); } to { opacity: 1; transform: rotate(-3deg); } }
+@keyframes deal-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.playcard__inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.25s ease;
+}
+.playcard:hover .playcard__inner { transform: translateY(-6px) rotate(1.5deg); }
+.playcard__back, .playcard__face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: 0 18px 40px rgba(120, 10, 30, 0.25), 0 2px 6px rgba(120, 10, 30, 0.2);
+}
+/* The back: red with a pink harlequin inside a white border. */
+.playcard__back {
+  border: 10px solid #fff;
+  background: var(--harlequin) 0 0 / 30px 30px, var(--red);
+}
+.playcard__mono {
+  display: grid;
+  place-items: center;
+  width: 58%;
+  aspect-ratio: 0.78;
+  border: 2px solid var(--red);
+  border-radius: 50%;
+  outline: 6px solid #fff;
+  background: #fff;
+  color: var(--red);
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(30px, 9vw, 46px);
+  line-height: 0.9;
+  text-align: center;
+}
+.playcard__mono i { display: block; font-style: normal; font-size: 0.6em; }
+.playcard__face {
+  transform: rotateY(180deg);
+  background: #fff;
+  border: 1.5px solid var(--red);
+  outline: 6px solid #fff;
+  outline-offset: -12px;
+  color: var(--red);
+  align-content: center;
+  gap: 4px;
+}
+.playcard__pip {
+  position: absolute;
+  left: 14px;
+  top: 12px;
+  display: grid;
+  justify-items: center;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 30px;
+  line-height: 1;
+}
+.playcard__pip i { font-style: normal; font-size: 22px; }
+.playcard__pip--b { left: auto; top: auto; right: 14px; bottom: 12px; transform: rotate(180deg); }
+.playcard__heart { font-size: clamp(70px, 20vw, 110px); line-height: 0.9; }
+.playcard__words { font-family: var(--script); font-size: clamp(30px, 8vw, 40px); line-height: 1; }
+.playcard__date { font-family: var(--display); font-weight: 600; letter-spacing: 0.14em; font-size: 16px; }
+
+/* ── Tablet and desktop ─────────────────────────────────────────────────────
+   The card widens and its sections set out side by side: the photograph
+   beside the names, the venue beside its address, the three details in a
+   row, the closing photograph beside the contact. */
+@media (min-width: 760px) {
+  .card { width: min(100% - 64px, 1080px); }
+  .white, .pink { padding: 64px 56px 72px; }
+  .title { font-size: clamp(34px, 3.4vw, 44px); }
+  .title--small { font-size: clamp(26px, 2.6vw, 32px); }
+  .love__text, .detail { font-size: 15px; }
+
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto auto auto;
+    align-items: center;
+    column-gap: 40px;
+    padding: 64px 64px 48px;
+  }
+  .hero .arch { grid-column: 1; grid-row: 1 / span 4; width: 78%; margin: 0 auto; }
+  .hero__note { position: static; grid-column: 2; grid-row: 1; align-self: end; text-align: center; font-size: 17px; }
+  .hero__names { grid-column: 2; grid-row: 2; font-size: clamp(38px, 4.6vw, 60px); line-height: 1.05; }
+  .hero__date { grid-column: 2; grid-row: 3; align-self: start; font-size: 22px; }
+  .hero .chevron { grid-column: 2; grid-row: 4; align-self: start; }
+  .hero__envelope { right: 22%; top: 70px; width: 110px; }
+  .hero__coupes { left: 6%; top: auto; bottom: 64px; width: 160px; }
+  .pip--top { left: 30px; top: 30px; }
+  .pip--bottom { right: 30px; bottom: 30px; }
+
+  .love .love__title, .love .love__text { margin-right: 6%; }
+  .love .love__text--centre { margin-inline: auto; text-align: center; }
+  .love__dice { left: 6%; top: 70px; width: 130px; }
+  .calendar { margin-inline: -56px; }
+  .calendar strong { font-size: 72px; }
+  .calendar__ring { width: 160px; }
+
+  .venue {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    column-gap: 48px;
+    align-content: center;
+  }
+  .venue > * { grid-column: 2; }
+  .venue .venue__photo { grid-column: 1; grid-row: 1 / span 5; margin: 0; align-self: center; }
+  .venue .sparkles { align-self: end; }
+  .venue__cherries { right: 40px; top: 30px; width: 96px; }
+
+  .details { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 34px; }
+  .details > :not(.detail) { grid-column: 1 / -1; }
+  .detail, .detail--flip {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    align-content: start;
+    text-align: center;
+    margin-top: 34px;
+  }
+  .detail img, .detail--flip img { order: 0; width: 120px; height: 140px; object-fit: contain; }
+
+  .contact {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 48px;
+    align-content: start;
+  }
+  .contact > * { grid-column: 1; }
+  .contact .wavy { grid-column: 2; grid-row: 1 / span 9; width: 100%; margin: 0; align-self: center; }
+  .contact .title--small { margin-top: 28px; }
+}
+@media (min-width: 760px) and (max-width: 1023px) {
+  .hero { padding-inline: 48px; }
+  .venue__cherries { right: 14px; top: 14px; width: 64px; }
+  .venue .sparkles { margin-top: 40px; }
+  .hero__envelope { right: 18px; top: 40px; width: 84px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cover__note, .cover__hint, .playcard { animation: none; }
+}
