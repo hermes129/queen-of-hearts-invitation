@@ -10,7 +10,9 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
 
 // The venue stands behind the card on wide screens. Set from script so the
 // path resolves against the page, whatever base the build uses.
-document.body.style.setProperty('--backdrop', 'url("./assets/chateau.webp")');
+// A full URL: a relative one inside a custom property resolves against the
+// stylesheet that uses it (dist/assets/), not the page.
+document.body.style.setProperty('--backdrop', `url("${new URL('./assets/chateau.webp', document.baseURI).href}")`);
 
 /* ── Reveal ───────────────────────────────────────────────────────────── */
 if (!reduceMotion && 'IntersectionObserver' in window) {
