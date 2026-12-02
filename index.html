@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f7c5d3" />
+    <title>Poppy &amp; Jack / We're getting married</title>
+    <meta name="description" content="Poppy and Jack are getting married on Saturday 15 May 2027 in Provence. Placeholder invitation." />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  </head>
+  <body>
+    <main class="card" id="main">
+      <!-- ── Like a playing card: the couple's initials in two corners ── -->
+      <section class="hero" aria-labelledby="names">
+        <span class="pip pip--top" aria-hidden="true">P<i>♥</i></span>
+        <span class="pip pip--bottom" aria-hidden="true">J<i>♥</i></span>
+        <p class="hero__note">We're<br />getting<br />married</p>
+        <img class="ink hero__envelope" src="./assets/envelope.webp" alt="" width="578" height="408" />
+        <figure class="arch">
+          <img src="./assets/coupes-photo.webp" alt="Two coupes of pink champagne and a slice of wedding cake with cherries" width="1000" height="1339" />
+        </figure>
+        <img class="ink hero__coupes" src="./assets/coupes.webp" alt="" width="700" height="476" />
+        <h1 class="hero__names" id="names">Poppy &amp; Jack</h1>
+        <p class="hero__date"><time datetime="2027-05-15">15.05.27</time></p>
+        <a class="chevron" href="#love" aria-label="Scroll to the invitation">
+          <svg viewBox="0 0 24 14" aria-hidden="true"><path d="M2 2l10 10L22 2" /></svg>
+        </a>
+      </section>
+
+      <div class="checks" aria-hidden="true"></div>
+
+      <section class="pink love" id="love" aria-labelledby="love-title">
+        <img class="ink love__dice reveal" src="./assets/dice.webp" alt="" width="593" height="414" />
+        <h2 class="title love__title reveal" id="love-title">We love you<br />so much,</h2>
+        <p class="love__text reveal">…and it would mean the world to us if you joined us on our special day. Come and celebrate the start of our forever together.</p>
+
+        <div class="calendar reveal" aria-label="Saturday 15 May 2027">
+          <div><span>Friday</span><strong>14</strong></div>
+          <div class="calendar__day"><span>Saturday</span><strong>15</strong>
+            <svg class="calendar__ring" viewBox="0 0 120 80" aria-hidden="true"><path d="M70 9C40 4 9 15 8 39c-1 22 30 34 60 31 30-3 47-16 45-34C111 17 89 8 58 10c-10 1-19 3-26 7" /></svg>
+          </div>
+          <div><span>Sunday</span><strong>16</strong></div>
+        </div>
+
+        <h2 class="title title--small reveal">RSVP</h2>
+        <p class="love__text love__text--centre reveal">We want you to have the warmest memories of our wedding. To help us plan, please fill in a short form by 1 April.</p>
+        <button class="pill reveal" id="open-rsvp" type="button">Confirm attendance <img class="pill__flag" src="./assets/padlock.webp" alt="" width="40" height="39" /></button>
+        <p class="status" id="rsvp-status" role="status" aria-live="polite"></p>
+      </section>
+
+      <div class="checks" aria-hidden="true"></div>
+
+      <section class="white venue" aria-labelledby="venue-title">
+        <h2 class="title sparkles reveal" id="venue-title">Venue</h2>
+        <img class="ink venue__cherries reveal" src="./assets/cherries.webp" alt="" width="675" height="537" />
+        <figure class="venue__photo reveal">
+          <img src="./assets/chateau.webp" alt="A pale stone château with a gravel terrace set with white parasols" width="1400" height="1045" loading="lazy" />
+        </figure>
+        <p class="venue__address reveal">Château des Lys<br />Route des Vignes, Provence</p>
+        <p class="venue__time reveal">Ceremony at 4 pm · dinner and dancing to follow</p>
+        <a class="pill reveal" href="https://www.google.com/maps" target="_blank" rel="noopener">Open the map</a>
+      </section>
+
+      <div class="harlequin" aria-hidden="true"></div>
+
+      <section class="pink details" aria-labelledby="details-title">
+        <h2 class="title reveal" id="details-title">Details</h2>
+        <div class="detail reveal">
+          <img class="ink" src="./assets/bouquet-ink.webp" alt="" width="700" height="874" loading="lazy" />
+          <p>We adore flowers, but we won't be able to enjoy them before leaving on our honeymoon.</p>
+        </div>
+        <div class="detail detail--flip reveal">
+          <img class="ink" src="./assets/champagne.webp" alt="" width="590" height="908" loading="lazy" />
+          <p>A lovely compliment would be, instead of flowers, a bottle of your favourite drink with a note on when we should open it.</p>
+        </div>
+        <div class="detail reveal">
+          <img class="ink" src="./assets/table.webp" alt="" width="700" height="770" loading="lazy" />
+          <p>So everyone can relax and celebrate to the fullest, we kindly ask that our wedding be an adults-only evening.</p>
+        </div>
+
+        <h2 class="title title--small reveal">Guest chat</h2>
+        <p class="love__text love__text--centre reveal">Join our guest chat for updates, and share your photos and videos from the celebration.</p>
+        <a class="pill reveal" href="#" data-placeholder-link>Join chat</a>
+      </section>
+
+      <div class="harlequin" aria-hidden="true"></div>
+
+      <section class="white contact" aria-labelledby="contact-title">
+        <h2 class="title sparkles reveal" id="contact-title">Contact</h2>
+        <p class="love__text love__text--centre reveal">Have a question, or a little surprise for us? Our wedding coordinator, Liam, would love to hear from you.</p>
+        <p class="contact__phone reveal"><a href="tel:+15551234567">+1 555 123 4567</a></p>
+        <img class="ink contact__table reveal" src="./assets/table.webp" alt="" width="700" height="770" loading="lazy" />
+        <p class="title title--small reveal">We can't wait to<br />celebrate with you!</p>
+        <figure class="wavy reveal">
+          <img src="./assets/bouquet-photo.webp" alt="A bride's hands holding a bouquet of red and pink ranunculus" width="1000" height="1241" loading="lazy" />
+        </figure>
+        <p class="lucky reveal">Lucky in <span>love</span></p>
+        <img class="ink lucky__cherries reveal" src="./assets/cherries.webp" alt="" width="675" height="537" loading="lazy" />
+        <p class="initials reveal">P &amp; J</p>
+      </section>
+    </main>
+
+    <dialog class="rsvp" id="rsvp" aria-labelledby="rsvp-title">
+      <form method="dialog" id="rsvp-form">
+        <button class="rsvp__close" value="cancel" formnovalidate aria-label="Close">×</button>
+        <p class="rsvp__kicker">Poppy &amp; Jack · 15.05.27</p>
+        <h2 class="title" id="rsvp-title">Kindly reply</h2>
+        <label>Your name<input name="name" autocomplete="name" required /></label>
+        <fieldset>
+          <legend>Will you join us?</legend>
+          <label class="choice"><input type="radio" name="coming" value="yes" required /> Joyfully accepts</label>
+          <label class="choice"><input type="radio" name="coming" value="no" /> Regretfully declines</label>
+        </fieldset>
+        <label>Guests in your party<input name="guests" type="number" min="1" max="4" value="1" /></label>
+        <label>A note for the couple<textarea name="note" rows="3"></textarea></label>
+        <button class="pill" value="send">Send reply</button>
+        <p class="rsvp__fine">Placeholder form: replies are not sent anywhere yet.</p>
+      </form>
+    </dialog>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
